@@ -1,0 +1,6 @@
+{
+  "name": "RE:SOURCE — PSG iTech",
+  "description": "Exclusive campus resource sharing platform for PSG Institute of Technology and Applied Research (PSG iTech). Buy, sell, rent, donate, borrow, and exchange academic and engineering resources across all 10 departments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

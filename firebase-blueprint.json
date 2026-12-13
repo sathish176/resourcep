@@ -1,0 +1,462 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private PSG iTech student or Main Creator account profile containing PII isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160, "pattern": "^[^@\\s]+@psgitech\\.ac\\.in$" },
+        "regNo": { "type": "string", "maxLength": 40 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "whatsapp": { "type": "string", "maxLength": 24 },
+        "department": { "type": "string", "maxLength": 24 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "semester": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "verified": { "type": "boolean" },
+        "greenPoints": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 500 },
+        "banned": { "type": "boolean" },
+        "banReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "name", "email", "phone", "department", "academicYear", "semester", "role", "verified", "greenPoints", "banned", "createdAt"]
+    },
+    "LeaderboardProfile": {
+      "title": "LeaderboardProfile",
+      "description": "PII-free campus leaderboard and peer directory entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 24 },
+        "greenPoints": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "name", "department", "greenPoints", "verified"]
+    },
+    "ResourceListing": {
+      "title": "ResourceListing",
+      "description": "Campus resource listing created by a verified PSG iTech user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "images": { "type": "array" },
+        "videos": { "type": "array" },
+        "originalPrice": { "type": "number" },
+        "price": { "type": "number" },
+        "negotiable": { "type": "boolean" },
+        "rentPeriodUnit": { "type": "string", "enum": ["week", "month"] },
+        "rentMaxDuration": { "type": "string", "maxLength": 64 },
+        "damageFineAmount": { "type": "number" },
+        "damageFinePolicy": { "type": "string", "maxLength": 600 },
+        "deposit": { "type": "number" },
+        "borrowDuration": { "type": "string", "maxLength": 64 },
+        "borrowConditions": { "type": "string", "maxLength": 500 },
+        "availabilityWindow": { "type": "string", "maxLength": 80 },
+        "exchangeFor": { "type": "string", "maxLength": 240 },
+        "condition": { "type": "string", "enum": ["Like New", "Good", "Usable"] },
+        "department": { "type": "string", "maxLength": 24 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "semester": { "type": "string", "maxLength": 20 },
+        "quantity": { "type": "number" },
+        "action": { "type": "string", "enum": ["Sell", "Rent", "Donate", "Borrow", "Exchange"] },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sellerEmail": { "type": "string", "maxLength": 160 },
+        "sellerPhone": { "type": "string", "maxLength": 24 },
+        "sellerWhatsapp": { "type": "string", "maxLength": 24 },
+        "sellerRating": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Available", "Reserved", "Rented", "Sold", "Paused", "Completed"] },
+        "reservedByEmail": { "type": "string", "maxLength": 160 },
+        "reservedByName": { "type": "string", "maxLength": 120 },
+        "reservedAtMs": { "type": "number" },
+        "reservedTxId": { "type": "string", "maxLength": 128 },
+        "reservedOrderId": { "type": "string", "maxLength": 128 },
+        "rentedDueAtMs": { "type": "number" },
+        "views": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "tags": { "type": "array" },
+        "reviews": { "type": "array" }
+      },
+      "required": ["id", "name", "description", "category", "images", "originalPrice", "price", "condition", "department", "academicYear", "semester", "quantity", "action", "sellerId", "sellerName", "sellerRating", "verified", "status", "views", "createdAt", "tags"]
+    },
+    "ResourceRequest": {
+      "title": "ResourceRequest",
+      "description": "Student Need It? request posted on the campus board.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 24 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "budget": { "type": "number" },
+        "condition": { "type": "string", "maxLength": 40 },
+        "urgency": { "type": "string", "enum": ["Urgent", "Medium", "Normal"] },
+        "requesterName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "responses": { "type": "number" }
+      },
+      "required": ["id", "requesterId", "title", "description", "category", "department", "academicYear", "budget", "condition", "urgency", "requesterName", "createdAt", "responses"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Student community discussion or collaboration post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "author": { "type": "string", "maxLength": 120 },
+        "authorEmail": { "type": "string", "maxLength": 160 },
+        "department": { "type": "string", "maxLength": 24 },
+        "channel": { "type": "string", "maxLength": 60 },
+        "type": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "likes": { "type": "number" },
+        "comments": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "authorId", "author", "department", "channel", "type", "title", "body", "likes", "comments", "createdAt"]
+    },
+    "NegotiationOffer": {
+      "title": "NegotiationOffer",
+      "description": "Private buyer-seller price negotiation offer and multi-round counter history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceName": { "type": "string", "maxLength": 160 },
+        "listedPrice": { "type": "number" },
+        "offeredPrice": { "type": "number" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerEmail": { "type": "string", "maxLength": 160 },
+        "buyerPhone": { "type": "string", "maxLength": 24 },
+        "buyerWhatsapp": { "type": "string", "maxLength": 24 },
+        "buyerDept": { "type": "string", "maxLength": 24 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "sellerEmail": { "type": "string", "maxLength": 160 },
+        "sellerPhone": { "type": "string", "maxLength": 24 },
+        "sellerWhatsapp": { "type": "string", "maxLength": 24 },
+        "sellerDept": { "type": "string", "maxLength": 24 },
+        "message": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Countered", "Declined"] },
+        "counterPrice": { "type": "number" },
+        "agreedPrice": { "type": "number" },
+        "lastActorRole": { "type": "string", "enum": ["buyer", "seller"] },
+        "purchasedTxId": { "type": "string", "maxLength": 128 },
+        "history": { "type": "array" },
+        "date": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "resourceId", "resourceName", "listedPrice", "offeredPrice", "buyerId", "buyerName", "buyerDept", "sellerId", "sellerName", "sellerDept", "message", "status", "date"]
+    },
+    "CampusTransaction": {
+      "title": "CampusTransaction",
+      "description": "Buy, sell, rent, borrow, donate, or exchange transaction between buyer and seller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["Purchase", "Rent", "Donate", "Borrow", "Exchange"] },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceName": { "type": "string", "maxLength": 160 },
+        "fromDept": { "type": "string", "maxLength": 24 },
+        "toDept": { "type": "string", "maxLength": 24 },
+        "counterpartName": { "type": "string", "maxLength": 120 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerEmail": { "type": "string", "maxLength": 160 },
+        "buyerPhone": { "type": "string", "maxLength": 24 },
+        "buyerWhatsapp": { "type": "string", "maxLength": 24 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "sellerEmail": { "type": "string", "maxLength": 160 },
+        "sellerPhone": { "type": "string", "maxLength": 24 },
+        "sellerWhatsapp": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "maxLength": 80 },
+        "handoverStatus": { "type": "string", "maxLength": 40 },
+        "borrowStatus": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 64 },
+        "amount": { "type": "number" }
+      },
+      "required": ["id", "type", "resourceId", "resourceName", "fromDept", "toDept", "counterpartName", "buyerId", "sellerId", "status", "date", "amount"]
+    },
+    "PaymentOrder": {
+      "title": "PaymentOrder",
+      "description": "Campus handover or mutual deal order linked to a resource transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gateway": { "type": "string", "enum": ["campus_handover"] },
+        "actionType": { "type": "string", "enum": ["Purchase", "Rent", "Fine"] },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "resourceName": { "type": "string", "maxLength": 160 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerEmail": { "type": "string", "maxLength": 160 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerEmail": { "type": "string", "maxLength": 160 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "amountInr": { "type": "number" },
+        "amountPaise": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Campus Handover", "Cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "number" }
+      },
+      "required": ["id", "gateway", "actionType", "resourceId", "resourceName", "buyerId", "buyerEmail", "buyerName", "sellerId", "sellerName", "amountInr", "amountPaise", "paymentMethod", "status", "createdAt", "expiresAt"]
+    },
+    "MediationCase": {
+      "title": "MediationCase",
+      "description": "Buyer-seller mutual damage fine mediation case.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "resourceName": { "type": "string", "maxLength": 160 },
+        "resourceCategory": { "type": "string", "maxLength": 80 },
+        "initialValue": { "type": "number" },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerEmail": { "type": "string", "maxLength": 160 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerEmail": { "type": "string", "maxLength": 160 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Open", "Proposed", "Agreed", "Paid"] },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "transactionId", "resourceId", "resourceName", "resourceCategory", "initialValue", "buyerEmail", "buyerName", "sellerEmail", "sellerName", "status", "messages", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Private user activity notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "unread": { "type": "boolean" },
+        "time": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "actorId", "recipientEmail", "text", "unread", "time"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "User-scoped direct message entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "withName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "sender": { "type": "string", "enum": ["me", "them"] },
+        "time": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "withName", "text", "sender", "time"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Content or user moderation report for Main Creator review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "target": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "reporterUid", "target", "reason", "status", "createdAt"]
+    },
+    "ActivityLogEvent": {
+      "title": "ActivityLogEvent",
+      "description": "Audit log of campus platform events readable by Main Creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 40 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorDept": { "type": "string", "maxLength": 40 },
+        "target": { "type": "string", "maxLength": 200 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAtMs": { "type": "number" },
+        "deviceLabel": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["id", "actorUid", "action", "actorEmail", "actorName", "detail", "timestamp", "createdAtMs"]
+    },
+    "LoginEventRecord": {
+      "title": "LoginEventRecord",
+      "description": "Authentication audit record for Main Creator monitoring.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 24 },
+        "event": { "type": "string", "enum": ["register", "login", "failed_login", "logout", "expired"] },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAtMs": { "type": "number" },
+        "deviceLabel": { "type": "string", "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["id", "userUid", "email", "name", "department", "event", "timestamp", "createdAtMs"]
+    },
+    "SearchLogRecord": {
+      "title": "SearchLogRecord",
+      "description": "Member search query audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "query": { "type": "string", "maxLength": 240 },
+        "department": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 80 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "userUid", "userName", "userEmail", "query", "timestamp", "createdAtMs"]
+    },
+    "VisitLogRecord": {
+      "title": "VisitLogRecord",
+      "description": "Per-member visit counter for Main Creator analytics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 24 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "whatsapp": { "type": "string", "maxLength": 24 },
+        "visitCount": { "type": "number" },
+        "lastVisitedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "name", "department", "visitCount", "lastVisitedAt"]
+    },
+    "AppConfigDoc": {
+      "title": "AppConfigDoc",
+      "description": "Global platform configuration including banner announcement and resource categories.",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "maxLength": 40 },
+        "announcement": { "type": "string", "maxLength": 500 },
+        "categories": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["docType", "announcement", "categories"]
+    },
+    "NetworkHistoryRecord": {
+      "title": "NetworkHistoryRecord",
+      "description": "Saved network diagnostic result owned by a PSG iTech student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["firewall", "dns", "dns-performance"] },
+        "target": { "type": "string", "maxLength": 200 },
+        "overallStatus": { "type": "string", "maxLength": 24 },
+        "summaryMetric": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "ownerEmail", "kind", "target", "overallStatus", "summaryMetric", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing PII, restricted strictly to owner or Main Creator."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardProfile" },
+      "description": "Public campus Green Points leaderboard without email, phone, or regNo PII."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceListing" },
+      "description": "Campus resource listings readable by @psgitech.ac.in users and editable/deletable by creator."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ResourceRequest" },
+      "description": "Student Need It? resource requests."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Campus community posts and bounded comments."
+    },
+    "/negotiations/{negId}": {
+      "schema": { "$ref": "#/entities/NegotiationOffer" },
+      "description": "Buyer-seller price negotiation records."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/CampusTransaction" },
+      "description": "Campus orders, rentals, borrows, donations, and exchanges."
+    },
+    "/paymentOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PaymentOrder" },
+      "description": "Campus handover and mutual deal orders."
+    },
+    "/mediationCases/{caseId}": {
+      "schema": { "$ref": "#/entities/MediationCase" },
+      "description": "Mutual rental damage mediation discussions."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped notifications."
+    },
+    "/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "User-scoped direct messages."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Moderation reports flagged by campus users."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLogEvent" },
+      "description": "Platform activity log stream for Main Creator monitoring."
+    },
+    "/loginEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/LoginEventRecord" },
+      "description": "Authentication event log stream for Main Creator monitoring."
+    },
+    "/searchLogs/{searchId}": {
+      "schema": { "$ref": "#/entities/SearchLogRecord" },
+      "description": "Search query logs for Main Creator insights."
+    },
+    "/visitLogs/{userId}": {
+      "schema": { "$ref": "#/entities/VisitLogRecord" },
+      "description": "Visit counts per student for Main Creator analytics."
+    },
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/AppConfigDoc" },
+      "description": "Global platform configuration (announcement, categories)."
+    },
+    "/networkTests/{testId}": {
+      "schema": { "$ref": "#/entities/NetworkHistoryRecord" },
+      "description": "Saved network diagnostic history owned by student."
+    }
+  }
+}
